@@ -1,0 +1,19 @@
+<div class="controls">
+  <input [(ngModel)]="search" (input)="applyFilters()" placeholder="Search courses..." />
+  <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+    <option value="">All Categories</option>
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+  </select>
+
+  <select [(ngModel)]="selectedLevel" (change)="applyFilters()">
+    <option value="">All Levels</option>
+    <option *ngFor="let l of levels" [value]="l">{{ l }}</option>
+  </select>
+</div>
+
+<div class="grid">
+  <app-course-card *ngFor="let course of filtered" [course]="course"></app-course-card>
+</div>
+<div *ngIf="filtered.length === 0" class="no-results">
+  No courses found matching your criteria.
+</div>

@@ -1,0 +1,9 @@
+<div class="card" *ngIf="course" (click)="openDetails()">
+  <img [src]="course?.thumbnail" alt="{{ course?.title }}" class="card-img-top" />
+  <div class="card-body">
+    <h3>{{ course?.title }}</h3>
+    <p>{{ course?.category }} • {{ course?.level }} • {{ course?.duration }}m</p>
+    <small *ngIf="progress.getStatus(course.id) === 'completed'">✅ Completed</small>
+    <small *ngIf="progress.getStatus(course.id) === 'in-progress'">⏳ In Progress</small>
+  </div>
+</div>
